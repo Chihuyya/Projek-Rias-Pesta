@@ -19,17 +19,34 @@ const blank: Paket = {
   isi: [{ ...row }],
 }
 
+type KomponenRef = { id_komponen: number; nama: string; kelompok: string }
+
 export default function PackageFormPage() {
   const { id } = useParams()
   const isEdit = Boolean(id)
   const [form, setForm] = useState<Paket>({ ...blank, isi: [{ ...row }] })
   const [harga, setHarga] = useState('')
   const [foto, setFoto] = useState<File | null>(null)
+  const [komponenList, setKomponenList] = useState<KomponenRef[]>([])
   const [loading, setLoading] = useState(isEdit)
   const [submitting, setSubmitting] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const navigate = useNavigate()
   const { showToast } = useToast()
+
+  useEffect(() => {
+    let cancelled = false
+    apiFetch<{ komponen: KomponenRef[] }>('/admin-api/paket/referensi')
+      .then((res) => {
+        if (!cancelled && Array.isArray(res.komponen)) {
+          setKomponenList(res.komponen)
+        }
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   useEffect(() => {
     if (!id) return
@@ -138,7 +155,7 @@ export default function PackageFormPage() {
               label="Kategori"
               value={form.kategori}
               onChange={(e) => set('kategori', e.currentTarget.value as Kategori)}
-              options={['House Wedding', 'Wedding Gedung', 'Photo-Video'].map((x) => ({ label: x, value: x }))}
+              options={['House Wedding', 'Wedding Gedung', 'Photo-Video', 'Sewa Baju'].map((x) => ({ label: x, value: x }))}
             />
             <Field
               label="Status ketersediaan"
@@ -174,7 +191,10 @@ export default function PackageFormPage() {
             </Button>
           </div>
           <div className="space-y-3">
-            {form.isi.map((item, index) => (
+            {form.isi.map((item, index) => {
+              const filteredKomponen = komponenList.filter((k) => k.kelompok === item.kelompok)
+              const listId = `komponen-options-${index}`
+              return (
               <div key={index} className="grid gap-3 rounded-xl bg-neutral-50 p-3 md:grid-cols-[1.2fr_1.5fr_0.6fr_1.4fr_auto]">
                 <Field
                   label="Kelompok"
@@ -182,7 +202,20 @@ export default function PackageFormPage() {
                   onChange={(e) => updateRow(index, 'kelompok', e.currentTarget.value as Kelompok)}
                   options={['Dekorasi', 'Tenda', 'Attire & Makeup', 'Include'].map((x) => ({ label: x, value: x }))}
                 />
-                <Field label="Komponen" value={item.komponen} onChange={(e) => updateRow(index, 'komponen', e.currentTarget.value)} />
+                <div>
+                  <Field
+                    label="Komponen"
+                    list={listId}
+                    placeholder="Pilih atau ketik komponen..."
+                    value={item.komponen}
+                    onChange={(e) => updateRow(index, 'komponen', e.currentTarget.value)}
+                  />
+                  <datalist id={listId}>
+                    {filteredKomponen.map((k) => (
+                      <option key={k.id_komponen} value={k.nama} />
+                    ))}
+                  </datalist>
+                </div>
                 <Field
                   label="Jumlah"
                   type="number"
@@ -201,7 +234,8 @@ export default function PackageFormPage() {
                   <Trash2 size={16} />
                 </Button>
               </div>
-            ))}
+              )
+            })}
             {errors.isi && <p className="text-sm font-semibold text-error">{errors.isi}</p>}
           </div>
         </Card>

@@ -93,6 +93,17 @@ export function InvoicePage({
         <div className="flex flex-wrap gap-[10px] shrink-0">
           <button
             type="button"
+            disabled
+            aria-disabled="true"
+            title="Pembayaran pelunasan dilakukan melalui halaman rincian pesanan setelah acara selesai"
+            className="bg-[#e4ded6] text-[#736b63] cursor-not-allowed flex items-center justify-center px-[22px] py-[14px] rounded-[4px]"
+          >
+            <span className="font-['Plus_Jakarta_Sans:SemiBold'] font-semibold leading-[1.5] text-[13px] whitespace-nowrap">
+              Pelunasan
+            </span>
+          </button>
+          <button
+            type="button"
             disabled={downloadingPdf}
             onClick={handleDownloadPdf}
             className="bg-[#800020] hover:bg-[#660019] disabled:bg-[#e4ded6] disabled:text-[#6d655f] transition-colors cursor-pointer flex items-center justify-center px-[22px] py-[14px] rounded-[4px]"

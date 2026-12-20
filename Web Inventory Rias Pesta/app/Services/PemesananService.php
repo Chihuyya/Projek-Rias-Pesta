@@ -682,7 +682,7 @@ class PemesananService
             'invoice' => $invoice,
         ])->setPaper('a4', 'portrait');
 
-        return $pdf->download("invoice-{$invoice->nomor_invoice}.pdf");
+        return $pdf->download("Invoice_{$invoice->nomor_invoice}.pdf");
     }
 
     public function buatInvoice(Pesanan $pesanan): Invoice

@@ -21,6 +21,7 @@ import {
 import {
   formatFileSizeId,
   formatRpWireframe,
+  WHATSAPP_ADMIN_URL,
   type AppRoute,
 } from '../../lib/wireframeData'
 
@@ -266,6 +267,18 @@ export function RincianPesananPage({
           </p>
           <p className="font-['Plus_Jakarta_Sans:Regular'] text-[13px] text-[#1c1917] mt-1">
             {order.alasan_penolakan}
+          </p>
+          <p className="font-['Plus_Jakarta_Sans:Regular'] text-[12px] text-[#57534e] mt-2">
+            Jika memerlukan klarifikasi, silakan{' '}
+            <a
+              href={WHATSAPP_ADMIN_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="text-[#800020] underline hover:text-[#660019]"
+            >
+              hubungi Administrator Rias Pesta melalui WhatsApp
+            </a>
+            .
           </p>
         </div>
       )}

@@ -126,7 +126,7 @@ export async function downloadInvoicePdf(
   body: PesananAksesRequest,
   suggestedNomorInvoice?: string
 ): Promise<void> {
-  const fallbackName = `invoice-${
+  const fallbackName = `Invoice_${
     suggestedNomorInvoice || `INV-${body.nomor_pesanan.trim().toUpperCase()}`
   }.pdf`
 
@@ -137,7 +137,7 @@ export async function downloadInvoicePdf(
       body: JSON.stringify(body),
     })
     const blob = buildMockInvoicePdf(inv)
-    triggerBlobDownload(blob, `invoice-${inv.nomor_invoice}.pdf`)
+    triggerBlobDownload(blob, `Invoice_${inv.nomor_invoice}.pdf`)
     return
   }
 

@@ -74,7 +74,7 @@ export default function ReportsPage() {
 
   return (
     <div>
-      <PageTitle title="Laporan Transaksi" subtitle="Filter berdasarkan tanggal transaksi atau tanggal transfer." />
+      <PageTitle title="Laporan Transaksi" subtitle="Filter berdasarkan tanggal pembayaran (saat disetujui Administrator) atau status transaksi." />
       <Card className="mb-5">
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           <Field label="Tanggal mulai" type="date" value={draft.start} onChange={(e) => set('start', e.currentTarget.value)} />
