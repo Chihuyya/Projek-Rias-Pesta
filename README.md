@@ -6,3 +6,5 @@
 **Tech Stack:**
 - **Frontend:** React, TypeScript, Vite, Tailwind CSS, GSAP, Lenis, Motion
 - **Backend:** Laravel (PHP), MySQL / MariaDB
+
+Jangan Lupa Ubah API BASE Diganti Sesuai Dengan Jaringan Yg Dipakai
