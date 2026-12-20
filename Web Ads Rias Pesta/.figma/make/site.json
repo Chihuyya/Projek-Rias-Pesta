@@ -1,0 +1,10 @@
+{
+  "description": "Provides a user-friendly space to view and interact with the content shared by the user.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

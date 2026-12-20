@@ -1,0 +1,134 @@
+{
+  "kategori": [
+    "House Wedding",
+    "Wedding Gedung",
+    "Photo-Video",
+    "Sewa Baju"
+  ],
+  "paket": [
+    {
+      "id": 1,
+      "kategori": "House Wedding",
+      "nama": "House Wedding Silver",
+      "deskripsi": "Paket resepsi di rumah untuk sekitar 80 tamu. Mencakup pelaminan 4 meter, dua lokal tenda balon, kursi bersampul, meja prasmanan, serta rias dan busana pengantin.",
+      "fasilitas": "Pelaminan + Pentas (Pentas 4M), 2 lokal tenda 4x6 meter, 80 kursi bersampul, 1 set meja prasmanan, kotak angpau.",
+      "layanan": "Pengiriman, pemasangan, dan pembongkaran perlengkapan H-1 acara, rias pengantin akad & resepsi di lokasi, fitting busana di galeri.",
+      "harga": 8000000,
+      "gambar_url": "/images/house-wedding.png",
+      "kursi": 80,
+      "tersedia": true,
+      "lencana": "Paling Diminati"
+    },
+    {
+      "id": 2,
+      "kategori": "House Wedding",
+      "nama": "House Wedding Gold",
+      "deskripsi": "Paket pernikahan rumah untuk halaman yang lebih luas dengan pelaminan 6 meter, tiga lokal tenda plafon serut, kipas embun (blower), serta busana pengantin dan orang tua.",
+      "fasilitas": "Pelaminan 6 meter, 3 lokal tenda plafon serut, 150 kursi futura bersampul, 2 unit misty fan, perangkat prasmanan lengkap.",
+      "layanan": "Survei halaman sebelum pemasangan, rias pengantin 3 busana, rias 2 pasang orang tua dan 4 pagar ayu.",
+      "harga": 13500000,
+      "gambar_url": "/images/akad-nikah.png",
+      "kursi": 150,
+      "tersedia": true,
+      "lencana": "Favorit Baru"
+    },
+    {
+      "id": 3,
+      "kategori": "Wedding Gedung",
+      "nama": "Wedding Gedung Intimate Ballroom",
+      "deskripsi": "Dekorasi pelaminan gedung 8 meter lengkap dengan lorong karpet jalan pengantin, standing flower, meja penerima tamu, serta rias pengantin dan keluarga inti.",
+      "fasilitas": "Pelaminan gedung 8 meter, 6 titik standing flower, karpet jalan, meja buku tamu & 2 kotak angpau.",
+      "layanan": "Koordinasi loading gedung, rias pengantin akad & resepsi, busana 2 pasang orang tua dan 4 pasang among tamu.",
+      "harga": 18500000,
+      "gambar_url": "/images/wedding-gedung.png",
+      "kursi": null,
+      "tersedia": true,
+      "lencana": null
+    },
+    {
+      "id": 4,
+      "kategori": "Wedding Gedung",
+      "nama": "Wedding Gedung Grand Royal",
+      "deskripsi": "Paket lengkap resepsi gedung kapasitas besar dengan pelaminan 10–12 meter, gazebo pintu masuk, rias pengantin tiga kali ganti busana, seragam keluarga, dan dokumentasi.",
+      "fasilitas": "Pelaminan 10–12 meter bunga segar kombinasi, gazebo lorong masuk, sudut galeri foto, album cetak & flashdisk dokumentasi.",
+      "layanan": "Rias pengantin koleksi utama, rias keluarga & pendamping, 2 fotografer, 1 videografer, serta 3 kru pengarah acara hari-H.",
+      "harga": 26000000,
+      "gambar_url": "/images/hero-pelaminan.png",
+      "kursi": null,
+      "tersedia": true,
+      "lencana": "Paling Diminati"
+    },
+    {
+      "id": 5,
+      "kategori": "Photo-Video",
+      "nama": "Dokumentasi Akad & Resepsi Signature",
+      "deskripsi": "Liputan foto dan video dari prosesi akad hingga resepsi selesai oleh dua fotografer dan satu videografer, termasuk cetak album kolase 20 halaman.",
+      "fasilitas": "1 album kolase hardcover 20x30 cm (20 halaman), video highlight 4 menit (4K), flashdisk berisi seluruh foto pilihan.",
+      "layanan": "2 fotografer dan 1 videografer selama maksimal 8 jam kerja, penyuntingan warna dan audio.",
+      "harga": 8500000,
+      "gambar_url": "/images/photo-video.png",
+      "kursi": null,
+      "tersedia": true,
+      "lencana": null
+    },
+    {
+      "id": 6,
+      "kategori": "Wedding Gedung",
+      "nama": "Wedding Gedung Heritage Adat Penuh",
+      "deskripsi": "Paket khusus resepsi gedung adat Melayu atau Minang dengan pelaminan ukir kayu, perlengkapan tepuk tepung tawar, serta busana sunting penuh.",
+      "fasilitas": "Pelaminan adat 8 meter, set pahar tepuk tepung tawar kuningan, sepasang busana songket tenun & sunting.",
+      "layanan": "Pemasangan dekorasi adat di gedung, juru rias khusus pemasangan sunting tradisional.",
+      "harga": 22000000,
+      "gambar_url": "/images/rias-sunting.png",
+      "kursi": null,
+      "tersedia": false,
+      "lencana": null
+    }
+  ],
+  "produk": [
+    {
+      "id": 1,
+      "kategori": "Sewa Baju",
+      "nama": "Sewa Baju Dewasa (Kebaya / Teluk Belanga)",
+      "deskripsi": "Sewa busana dewasa untuk keluarga, pagar ayu, atau among tamu lengkap dengan kain songket senada.",
+      "fasilitas": "1 setelan atasan kebaya atau teluk belanga, kain songket bawahan, selendang atau peci.",
+      "layanan": "Fitting ukuran di galeri H-3 acara dan pencucian (laundry) setelah pengembalian.",
+      "harga": 150000,
+      "gambar_url": "/images/sewa-songket.png",
+      "tersedia": true
+    },
+    {
+      "id": 2,
+      "kategori": "Sewa Baju",
+      "nama": "Sewa Busana Pengantin Sepasang",
+      "deskripsi": "Sewa sepasang busana pengantin akad atau resepsi pilihan kebaya payet, beludru adat, atau songket tenun.",
+      "fasilitas": "Busana pengantin pria & wanita sepasang, kain samping, selop, serta perhiasan dada dan kepala.",
+      "layanan": "Penyesuaian ukuran ringan saat fitting H-7 dan perawatan uap sebelum dipakai.",
+      "harga": 1250000,
+      "gambar_url": "/images/sewa-baju-pengantin.png",
+      "tersedia": true
+    },
+    {
+      "id": 3,
+      "kategori": "Sewa Baju",
+      "nama": "Sewa Baju Pendamping & Anak",
+      "deskripsi": "Setelan beskap, baju kurung Melayu, atau kebaya kutubaru ukuran anak dan remaja seragam keluarga.",
+      "fasilitas": "1 set pakaian anak/remaja beserta kain bawahan atau celana senada.",
+      "layanan": "Fitting di galeri dan laundry pasca-acara (masa sewa 3 hari).",
+      "harga": 100000,
+      "gambar_url": "/images/rias-sunting.png",
+      "tersedia": true
+    },
+    {
+      "id": 4,
+      "kategori": "Sewa Baju",
+      "nama": "Sewa Set Sunting & Perhiasan Pengantin Klasik",
+      "deskripsi": "Penyewaan mahkota sunting Melayu atau Minang sepuh emas lengkap dengan kalung bertingkat dan gelang.",
+      "fasilitas": "Mahkota sunting lengkap, tusuk kembang goyang, kalung tiga susun, sepasang gelang pengantin.",
+      "layanan": "Kotak penyimpanan khusus selama masa peminjaman.",
+      "harga": 450000,
+      "gambar_url": "/images/rias-sunting.png",
+      "tersedia": false
+    }
+  ]
+}

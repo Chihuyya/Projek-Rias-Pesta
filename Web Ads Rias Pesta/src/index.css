@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+/* Exact Figma imported font faces */
+@font-face {
+  font-family: 'Playfair Display:Regular';
+  src: url('https://static.figma.com/font/PlayfairDisplay_wght__1') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans:Regular';
+  src: url('https://static.figma.com/font/PlusJakartaSans_wght__2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans:SemiBold';
+  src: url('https://static.figma.com/font/PlusJakartaSans_wght__2') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans:Regular';
+  src: url('https://static.figma.com/font/NotoSans-VF_3') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans:SemiBold';
+  src: url('https://static.figma.com/font/NotoSans-VF_3') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans Symbols:Regular';
+  src: url('https://static.figma.com/font/NotoSansSymbols-VF_2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans Symbols:SemiBold';
+  src: url('https://static.figma.com/font/NotoSansSymbols-VF_2') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans Symbols2:Regular';
+  src: url('https://static.figma.com/font/NotoSansSymbols2-Regular_5') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans Math:Regular';
+  src: url('https://static.figma.com/font/NotoSansMath-Regular_1') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Atelier Nuance Design Tokens (serasi antara Web 1 dan Web 2) */
+:root {
+  --primary: #800020;
+  --primary-hover: #660019;
+  --primary-soft: #F7ECEF;
+  --secondary: #FAF7F2;
+  --surface: #FFFFFF;
+  --surface-warm: #F3EEE6;
+  --tertiary: #14532D;
+  --tertiary-hover: #0F3F22;
+  --tertiary-soft: #E9F2EC;
+  --neutral: #1C1917;
+  --neutral-muted: #57534E;
+  --neutral-subtle: #E7E0D6;
+  --error: #C62828;
+  --error-soft: #FDECEC;
+  --font-head: 'Playfair Display:Regular', 'Playfair Display', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans:Regular', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--secondary);
+    color: var(--neutral);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  .font-serif-head {
+    font-family: var(--font-head);
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* ────────────────────────────────────────────────────────────────────────────
+   Motion layer (GSAP + Lenis + Motion) — lihat src/motion/
+   Catatan: hover kartu memakai properti `translate`/`scale` (bukan `transform`)
+   supaya tidak bentrok dengan animasi GSAP yang menulis `transform`.
+   ──────────────────────────────────────────────────────────────────────────── */
+::selection {
+  background: #800020;
+  color: #fff;
+}
+
+article {
+  transition:
+    translate 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+article img {
+  transition: scale 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  article:hover {
+    translate: 0 -6px;
+    box-shadow: 0 22px 44px -24px rgba(128, 0, 32, 0.32);
+  }
+
+  article:hover img {
+    scale: 1.05;
+  }
+}
+
+button:not(:disabled):active,
+a[class*='px-[22px]']:active {
+  scale: 0.97;
+}
+
+button,
+a {
+  transition-property: color, background-color, border-color, opacity, scale;
+}
+
+@media print {
+  main [data-m],
+  main [data-m] * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    translate: none !important;
+  }
+}
