@@ -45,14 +45,14 @@ class RekeningService
             ],
             [
                 'nama_bank' => ['required', 'string', 'max:50'],
-                'nomor_rekening' => ['required', 'string', 'max:30', 'regex:/^[0-9\- ]{6,30}$/'],
+                'nomor_rekening' => ['required', 'string', 'max:30', 'regex:/^[0-9\-]{6,30}$/'],
                 'nama_pemilik' => ['required', 'string', 'max:100'],
                 'status_ketersediaan' => ['required', Rule::in(['Aktif', 'Nonaktif'])],
             ],
             [
                 'nama_bank.required' => 'Nama bank wajib diisi',
                 'nomor_rekening.required' => 'Nomor rekening wajib diisi',
-                'nomor_rekening.regex' => 'Format nomor rekening hanya boleh angka, spasi, atau tanda hubung (minimal 6 karakter)',
+                'nomor_rekening.regex' => 'Format nomor rekening hanya boleh angka dan tanda hubung (minimal 6 karakter)',
                 'nama_pemilik.required' => 'Nama pemilik rekening wajib diisi',
                 'status_ketersediaan.required' => 'Status ketersediaan wajib dipilih',
                 'status_ketersediaan.in' => 'Status ketersediaan harus Aktif atau Nonaktif',

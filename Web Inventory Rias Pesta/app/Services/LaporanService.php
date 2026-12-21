@@ -126,6 +126,43 @@ class LaporanService
             'dicetakPada' => $dicetakPada,
         ])->setPaper('a4', 'landscape');
 
-        return $pdf->download('laporan-transaksi-rias-pesta.pdf');
+        return $pdf->download($this->buatNamaFilePdf($filters));
+    }
+
+    private function buatNamaFilePdf(array $filters): string
+    {
+        $mulaiRaw = ! empty($filters['periode_mulai']) ? trim((string) $filters['periode_mulai']) : null;
+        $selesaiRaw = ! empty($filters['periode_selesai']) ? trim((string) $filters['periode_selesai']) : null;
+
+        try {
+            if ($mulaiRaw && $selesaiRaw) {
+                $m = Carbon::parse($mulaiRaw)->locale('id');
+                $s = Carbon::parse($selesaiRaw)->locale('id');
+                if ($m->format('Y-m') === $s->format('Y-m')) {
+                    return "Laporan_Transaksi_{$m->translatedFormat('F')}_{$m->format('Y')}.pdf";
+                }
+                if ($m->format('Y') === $s->format('Y')) {
+                    return "Laporan_Transaksi_{$m->translatedFormat('F')}_{$s->translatedFormat('F')}_{$s->format('Y')}.pdf";
+                }
+
+                return "Laporan_Transaksi_{$m->translatedFormat('F')}_{$m->format('Y')}_{$s->translatedFormat('F')}_{$s->format('Y')}.pdf";
+            }
+
+            if ($mulaiRaw) {
+                $m = Carbon::parse($mulaiRaw)->locale('id');
+
+                return "Laporan_Transaksi_Mulai_{$m->translatedFormat('F')}_{$m->format('Y')}.pdf";
+            }
+
+            if ($selesaiRaw) {
+                $s = Carbon::parse($selesaiRaw)->locale('id');
+
+                return "Laporan_Transaksi_Sampai_{$s->translatedFormat('F')}_{$s->format('Y')}.pdf";
+            }
+        } catch (\Throwable) {
+            // Gunakan nama cadangan bila format tanggal tidak dapat diparsing.
+        }
+
+        return 'Laporan_Transaksi_Semua_Periode.pdf';
     }
 }

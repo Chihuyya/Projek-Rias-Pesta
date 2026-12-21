@@ -224,7 +224,7 @@ class PembayaranService
 
         $pesanan = $pembayaran->pesanan;
         if (! $this->pesananSudahDivalidasi($pesanan)) {
-            return ['ok' => false, 'status' => 409, 'pesan' => 'Pesanan harus divalidasi terlebih dahulu'];
+            return $this->batalkanVerifikasi();
         }
 
         if ($pembayaran->status_verifikasi !== 'Menunggu Verifikasi') {
@@ -308,7 +308,7 @@ class PembayaranService
 
         $pesanan = $pembayaran->pesanan;
         if (! $this->pesananSudahDivalidasi($pesanan)) {
-            return ['ok' => false, 'status' => 409, 'pesan' => 'Pesanan harus divalidasi terlebih dahulu'];
+            return $this->batalkanVerifikasi();
         }
 
         if ($pembayaran->status_verifikasi !== 'Menunggu Verifikasi') {
@@ -354,6 +354,21 @@ class PembayaranService
     public function pertahankanStatusDp(Pesanan $pesanan): void
     {
         $pesanan->pertahankanStatusDp();
+    }
+
+    /**
+     * Sesuai Class Diagram (Sistem) & SD UC-09 EF-2: membatalkan proses verifikasi
+     * apabila pesanan belum divalidasi (invoice belum tersedia).
+     *
+     * @return array{ok: false, status: int, pesan: string}
+     */
+    public function batalkanVerifikasi(): array
+    {
+        return [
+            'ok' => false,
+            'status' => 409,
+            'pesan' => 'Pesanan harus divalidasi terlebih dahulu',
+        ];
     }
 
     public function pertahankanStatusPelunasan(Pesanan $pesanan): void

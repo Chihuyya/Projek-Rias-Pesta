@@ -281,11 +281,7 @@ class ProdukPaketService
 
     public function ambilDaftarKomponen(): array
     {
-        return Komponen::query()
-            ->with('kategori')
-            ->orderBy('id_kategori_komponen')
-            ->orderBy('nama')
-            ->get()
+        return Komponen::ambilDaftarKomponen()
             ->map(fn (Komponen $k) => [
                 'id_komponen' => $k->id_komponen,
                 'nama' => $k->nama,
