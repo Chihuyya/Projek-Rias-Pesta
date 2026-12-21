@@ -14,6 +14,9 @@ Route::post('/pesanan', [PesananPublikController::class, 'store'])
 Route::post('/pesanan/akses', [PesananPublikController::class, 'akses'])
     ->middleware('throttle:customer-akses');
 
+Route::put('/pesanan/data-acara', [PesananPublikController::class, 'perbaikiDataAcara'])
+    ->middleware('throttle:customer-pesanan');
+
 Route::post('/pembayaran/bukti', [PembayaranPublikController::class, 'uploadBukti'])
     ->middleware('throttle:customer-upload');
 

@@ -52,7 +52,7 @@ class PembayaranController extends Controller
 
     public function tolak(Request $request, int $id): JsonResponse
     {
-        return $this->respond($this->service->batalkanVerifikasi(
+        return $this->respond($this->service->tolakVerifikasi(
             $id,
             (string) $request->input('alasan', '')
         ));

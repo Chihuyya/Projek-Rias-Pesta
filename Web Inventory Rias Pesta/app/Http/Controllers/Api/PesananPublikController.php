@@ -29,4 +29,11 @@ class PesananPublikController extends Controller
 
         return response()->json($result['body'], $result['status']);
     }
+
+    public function perbaikiDataAcara(Request $request): JsonResponse
+    {
+        $result = $this->service->perbaikiDataAcara($request->all());
+
+        return response()->json($result['body'], $result['status']);
+    }
 }

@@ -57,14 +57,7 @@ class Pesanan extends Model
 
     public static function normalisasiWhatsApp(string $raw): string
     {
-        $clean = preg_replace('/[\s\-().]+/', '', trim($raw)) ?? '';
-        if (str_starts_with($clean, '+62')) {
-            $clean = '0'.substr($clean, 3);
-        } elseif (str_starts_with($clean, '62')) {
-            $clean = '0'.substr($clean, 2);
-        }
-
-        return $clean;
+        return preg_replace('/[\s\-().]+/', '', trim($raw)) ?? '';
     }
 
     public static function ambilDaftarPesanan(?string $status = null, ?string $cari = null): Collection

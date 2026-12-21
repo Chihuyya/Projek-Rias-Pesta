@@ -19,7 +19,7 @@ class PembayaranPublikController extends Controller
 
     public function uploadBukti(Request $request): JsonResponse
     {
-        $result = $this->pembayaranService->lanjutkanPembayaranDp(
+        $result = $this->pembayaranService->unggahBuktiPembayaran(
             (string) $request->input('nomor_pesanan', ''),
             (string) $request->input('nomor_whatsapp', ''),
             (string) $request->input('jenis', ''),

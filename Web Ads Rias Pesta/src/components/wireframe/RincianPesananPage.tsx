@@ -3,6 +3,7 @@ import {
   ambilInvoice,
   apakahApiError,
   cekPesanan,
+  perbaikiDataAcara,
   unggahBukti,
 } from '../../lib/api'
 import type {
@@ -56,6 +57,87 @@ export function RincianPesananPage({
   const [uploadSuccess, setUploadSuccess] = React.useState<string | null>(null)
   const [loadingInvoice, setLoadingInvoice] = React.useState(false)
   const [invoiceError, setInvoiceError] = React.useState<string | null>(null)
+  const [editTanggal, setEditTanggal] = React.useState(order.tanggal_acara || '')
+  const [editBelumPasti, setEditBelumPasti] = React.useState(
+    Boolean(order.tanggal_belum_pasti)
+  )
+  const [editLokasi, setEditLokasi] = React.useState(order.lokasi_acara || '')
+  const [editKebutuhan, setEditKebutuhan] = React.useState(
+    order.kebutuhan_acara || ''
+  )
+  const [savingEdit, setSavingEdit] = React.useState(false)
+  const [editError, setEditError] = React.useState<string | null>(null)
+  const [editSuccess, setEditSuccess] = React.useState<string | null>(null)
+
+  React.useEffect(() => {
+    setEditTanggal(order.tanggal_acara || '')
+    setEditBelumPasti(Boolean(order.tanggal_belum_pasti))
+    setEditLokasi(order.lokasi_acara || '')
+    setEditKebutuhan(order.kebutuhan_acara || '')
+  }, [
+    order.tanggal_acara,
+    order.tanggal_belum_pasti,
+    order.lokasi_acara,
+    order.kebutuhan_acara,
+  ])
+
+  const hariIniIso = React.useMemo(() => {
+    const d = new Date()
+    const yyyy = d.getFullYear()
+    const mm = String(d.getMonth() + 1).padStart(2, '0')
+    const dd = String(d.getDate()).padStart(2, '0')
+    return `${yyyy}-${mm}-${dd}`
+  }, [])
+
+  const handleSaveDataAcara = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (savingEdit) return
+    setEditError(null)
+    setEditSuccess(null)
+
+    if (!editBelumPasti) {
+      if (!editTanggal) {
+        setEditError('Tanggal acara wajib diisi.')
+        return
+      }
+      if (editTanggal < hariIniIso) {
+        setEditError('Tanggal acara tidak boleh sudah berlalu.')
+        return
+      }
+    }
+    if (!editLokasi.trim()) {
+      setEditError('Lokasi acara wajib diisi.')
+      return
+    }
+    if (!editKebutuhan.trim()) {
+      setEditError('Kebutuhan acara wajib diisi.')
+      return
+    }
+
+    setSavingEdit(true)
+    try {
+      const updated = await perbaikiDataAcara({
+        nomor_pesanan: order.nomor_pesanan,
+        nomor_whatsapp: whatsapp,
+        tanggal_acara: editBelumPasti ? null : editTanggal,
+        tanggal_belum_pasti: editBelumPasti,
+        lokasi_acara: editLokasi.trim(),
+        kebutuhan_acara: editKebutuhan.trim(),
+      })
+      onOrderUpdated(updated)
+      setEditSuccess(
+        'Perbaikan data acara berhasil dikirim. Pesanan kembali menunggu validasi admin.'
+      )
+    } catch (err) {
+      setEditError(
+        apakahApiError(err)
+          ? err.pesan
+          : 'Layanan sedang bermasalah, coba lagi nanti'
+      )
+    } finally {
+      setSavingEdit(false)
+    }
+  }
 
   const bolehUnggah =
     order.dapat_unggah_dp === true || order.dapat_unggah_pelunasan === true
@@ -287,6 +369,96 @@ export function RincianPesananPage({
         <div className="bg-[#e7efe8] p-[18px] text-[#14532d] text-[13px] w-full">
           {uploadSuccess}
         </div>
+      )}
+
+      {editSuccess && (
+        <div className="bg-[#e7efe8] p-[18px] text-[#14532d] text-[13px] w-full">
+          {editSuccess}
+        </div>
+      )}
+
+      {order.status_pesanan === 'Perlu Klarifikasi' && (
+        <form
+          onSubmit={handleSaveDataAcara}
+          className="bg-white border border-[#ded6cb] flex flex-col gap-[16px] p-[24px] lg:p-[28px] w-full"
+        >
+          <div className="flex flex-col gap-[4px]">
+            <h2 className="font-['Playfair_Display:Regular'] font-normal leading-[1.25] text-[#1c1917] text-[24px]">
+              Perbaiki data acara
+            </h2>
+            <p className="font-['Plus_Jakarta_Sans:Regular'] text-[13px] text-[#6d655f]">
+              Sesuaikan data acara berdasarkan catatan admin di atas, lalu kirim
+              ulang untuk divalidasi.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-[16px] w-full">
+            <div className="flex flex-col gap-[6px]">
+              <label className="font-['Plus_Jakarta_Sans:SemiBold'] text-[12px] text-[#1c1917]">
+                Tanggal acara
+              </label>
+              <input
+                type="date"
+                min={hariIniIso}
+                disabled={editBelumPasti}
+                value={editTanggal}
+                onChange={(e) => setEditTanggal(e.target.value)}
+                className="bg-[#faf7f2] border border-[#ded6cb] rounded-[4px] px-[14px] py-[10px] text-[13px] text-[#1c1917] disabled:opacity-50"
+              />
+              <label className="flex items-center gap-[8px] text-[12px] text-[#6d655f] cursor-pointer mt-1">
+                <input
+                  type="checkbox"
+                  checked={editBelumPasti}
+                  onChange={(e) => {
+                    setEditBelumPasti(e.target.checked)
+                    if (e.target.checked) setEditTanggal('')
+                  }}
+                />
+                Tanggal belum pasti
+              </label>
+            </div>
+
+            <div className="flex flex-col gap-[6px]">
+              <label className="font-['Plus_Jakarta_Sans:SemiBold'] text-[12px] text-[#1c1917]">
+                Lokasi acara
+              </label>
+              <input
+                type="text"
+                value={editLokasi}
+                onChange={(e) => setEditLokasi(e.target.value)}
+                className="bg-[#faf7f2] border border-[#ded6cb] rounded-[4px] px-[14px] py-[10px] text-[13px] text-[#1c1917]"
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-[6px] w-full">
+            <label className="font-['Plus_Jakarta_Sans:SemiBold'] text-[12px] text-[#1c1917]">
+              Kebutuhan acara
+            </label>
+            <textarea
+              rows={3}
+              value={editKebutuhan}
+              onChange={(e) => setEditKebutuhan(e.target.value)}
+              className="bg-[#faf7f2] border border-[#ded6cb] rounded-[4px] px-[14px] py-[10px] text-[13px] text-[#1c1917] resize-y"
+            />
+          </div>
+
+          {editError && (
+            <p role="alert" className="text-[12px] text-[#c62828] font-medium">
+              {editError}
+            </p>
+          )}
+
+          <div className="flex justify-end">
+            <button
+              type="submit"
+              disabled={savingEdit}
+              className="bg-[#800020] hover:bg-[#660019] disabled:bg-[#e4ded6] disabled:text-[#6d655f] transition-colors cursor-pointer px-[22px] py-[12px] rounded-[4px] font-['Plus_Jakarta_Sans:SemiBold'] text-[13px] text-white"
+            >
+              {savingEdit ? 'Menyimpan…' : 'Kirim perbaikan data'}
+            </button>
+          </div>
+        </form>
       )}
 
       {/* Perjalanan pesanan */}

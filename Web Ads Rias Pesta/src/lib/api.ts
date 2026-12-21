@@ -90,6 +90,20 @@ export const cekPesanan = (body: PesananAksesRequest) =>
     body: JSON.stringify(body),
   })
 
+export const perbaikiDataAcara = (body: {
+  nomor_pesanan: string
+  nomor_whatsapp: string
+  tanggal_acara: string | null
+  tanggal_belum_pasti: boolean
+  lokasi_acara: string
+  kebutuhan_acara: string
+}) =>
+  request<PesananAksesResponse>('/pesanan/data-acara', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+
 export const ambilInvoice = (body: PesananAksesRequest) =>
   request<InvoiceResponse>('/invoice', {
     method: 'POST',

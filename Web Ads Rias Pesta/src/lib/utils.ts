@@ -1,10 +1,6 @@
-// Pembersih nomor WhatsApp menjadi format standar 08xxxxxxxxxx
+// Pembersih tanda pemisah nomor WhatsApp; sesuai UC-01 Rule 3 nomor wajib diawali 08
 export function bersihWA(v: string): string {
-  let s = v.trim().replace(/[\s\-().]/g, '')
-  if (s.startsWith('+62')) s = '0' + s.slice(3)
-  else if (s.startsWith('62')) s = '0' + s.slice(2)
-  else if (s.startsWith('8')) s = '0' + s
-  return s
+  return v.trim().replace(/[\s\-().]/g, '')
 }
 
 export function apakahWAValid(v: string): boolean {

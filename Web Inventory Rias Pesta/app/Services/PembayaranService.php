@@ -97,7 +97,7 @@ class PembayaranService
     /**
      * @return array{ok: bool, status: int, body: array<string, mixed>}
      */
-    public function lanjutkanPembayaranDp(
+    public function unggahBuktiPembayaran(
         string $nomorPesanan,
         string $nomorWhatsapp,
         string $jenis,
@@ -299,7 +299,7 @@ class PembayaranService
     /**
      * Tolak pembayaran DP atau Pelunasan (UC-09 EF-1 & UC-10 EF-1). Tidak mengubah invoice.
      */
-    public function batalkanVerifikasi(int $id, string $alasan): array
+    public function tolakVerifikasi(int $id, string $alasan): array
     {
         $pembayaran = Pembayaran::cariDataPembayaran($id);
         if (! $pembayaran) {

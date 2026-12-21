@@ -112,15 +112,6 @@ export function InvoicePage({
               {downloadingPdf ? 'Mengunduh PDF…' : 'Unduh PDF invoice ↓'}
             </span>
           </button>
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="bg-[#faf7f2] border border-[#ded6cb] border-solid hover:bg-[#f3eee6] transition-colors cursor-pointer flex items-center justify-center px-[22px] py-[14px] rounded-[4px]"
-          >
-            <span className="font-['Plus_Jakarta_Sans:SemiBold'] font-semibold leading-[1.5] text-[#1c1917] text-[13px] whitespace-nowrap">
-              Cetak
-            </span>
-          </button>
         </div>
       </div>
 

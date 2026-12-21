@@ -361,6 +361,100 @@ class PemesananService
         ];
     }
 
+    /**
+     * Sesuai Gambar 3.2 (Alur Sistem Baru): Customer dapat memperbaiki data acara
+     * ketika pesanan berstatus "Perlu Klarifikasi".
+     *
+     * @return array{ok: bool, status: int, body: array<string, mixed>}
+     */
+    public function perbaikiDataAcara(array $data): array
+    {
+        $nomor = trim((string) ($data['nomor_pesanan'] ?? ''));
+        $wa = trim((string) ($data['nomor_whatsapp'] ?? ''));
+
+        if ($nomor === '' || $wa === '') {
+            return [
+                'ok' => false,
+                'status' => 422,
+                'body' => ['error' => 'akses', 'pesan' => 'Nomor pesanan dan nomor WhatsApp wajib diisi'],
+            ];
+        }
+
+        $pesanan = Pesanan::cocokkanDataAkses($nomor, $wa);
+        if (! $pesanan) {
+            return [
+                'ok' => false,
+                'status' => 403,
+                'body' => ['error' => 'akses', 'pesan' => 'Data akses tidak sesuai'],
+            ];
+        }
+
+        if ($pesanan->status_pesanan !== 'Perlu Klarifikasi') {
+            return [
+                'ok' => false,
+                'status' => 409,
+                'body' => ['error' => 'status', 'pesan' => 'Data acara hanya dapat diperbaiki saat status pesanan Perlu Klarifikasi'],
+            ];
+        }
+
+        $tanggalBelumPasti = filter_var($data['tanggal_belum_pasti'] ?? false, FILTER_VALIDATE_BOOLEAN);
+        $hariIni = Carbon::now('Asia/Jakarta')->format('Y-m-d');
+
+        $input = [
+            'tanggal_acara' => $tanggalBelumPasti ? null : ($data['tanggal_acara'] ?? null),
+            'lokasi_acara' => trim((string) ($data['lokasi_acara'] ?? '')),
+            'kebutuhan_acara' => trim((string) ($data['kebutuhan_acara'] ?? '')),
+        ];
+
+        $validator = Validator::make(
+            $input,
+            [
+                'tanggal_acara' => $tanggalBelumPasti ? ['nullable'] : ['required', 'date_format:Y-m-d', "after_or_equal:{$hariIni}"],
+                'lokasi_acara' => ['required', 'string', 'max:255'],
+                'kebutuhan_acara' => ['required', 'string'],
+            ],
+            [
+                'tanggal_acara.required' => 'Tanggal acara wajib diisi',
+                'tanggal_acara.date_format' => 'Format tanggal acara tidak valid (YYYY-MM-DD)',
+                'tanggal_acara.after_or_equal' => 'Tanggal acara tidak boleh sebelum hari ini',
+                'lokasi_acara.required' => 'Lokasi acara wajib diisi',
+                'kebutuhan_acara.required' => 'Kebutuhan acara wajib diisi',
+            ]
+        );
+
+        if ($validator->fails()) {
+            return [
+                'ok' => false,
+                'status' => 422,
+                'body' => [
+                    'error' => $validator->errors()->keys()[0],
+                    'pesan' => $validator->errors()->first(),
+                ],
+            ];
+        }
+
+        try {
+            $statusBaru = $tanggalBelumPasti
+                ? $this->tandaiTanggalBelumPasti()
+                : 'Menunggu Validasi';
+
+            $pesanan->tanggal_acara = $input['tanggal_acara'];
+            $pesanan->lokasi_acara = $input['lokasi_acara'];
+            $pesanan->kebutuhan_acara = $input['kebutuhan_acara'];
+            $pesanan->status_pesanan = $statusBaru;
+            $pesanan->alasan_status = null;
+            $pesanan->save();
+
+            return $this->bukaRincianPesanan($nomor, $wa);
+        } catch (\Throwable) {
+            return [
+                'ok' => false,
+                'status' => 500,
+                'body' => ['error' => 'server', 'pesan' => 'Gagal menyimpan perbaikan data acara. Silakan coba lagi.'],
+            ];
+        }
+    }
+
     public function bolehUnggahDp(Pesanan $pesanan): bool
     {
         return $pesanan->status_pesanan === 'Tervalidasi'
